@@ -11,14 +11,19 @@
     { label: "Fim da jornada", button: "Encerrar jornada", status: "Jornada encerrada", csv: "Fim jornada" },
   ];
 
-  // Fala da formiguinha conforme quantas batidas já foram feitas hoje.
-  var MASCOT_MSGS = [
-    "Oi! Bora bater o ponto?",
-    "Bom trabalho! Foco total 💪",
-    "Bom almoço! Descansa um pouco 🍽️",
-    "De volta! Vamos que vamos 🚀",
-    "Jornada encerrada. Até amanhã! 👋",
+  // Fala e pose da formiguinha conforme quantas batidas já foram feitas hoje.
+  var MASCOT = [
+    { msg: "Oi! Bora bater o ponto?", img: "img/formiga-oi.png" },
+    { msg: "Bom trabalho! Foco total 💪", img: "img/formiga-foco.png" },
+    { msg: "Bom almoço! Descansa um pouco 🍽️", img: "img/formiga-almoco.png" },
+    { msg: "De volta! Vamos que vamos 🚀", img: "img/formiga-volta.png" },
+    { msg: "Jornada encerrada! Hora de descansar 😌", img: "img/formiga-fim.png" },
   ];
+  var MASCOT_VERSION = "?v=4";
+  var mascotState = -1;
+
+  // Pré-carrega as poses para a troca ser instantânea.
+  MASCOT.forEach(function (m) { new Image().src = m.img + MASCOT_VERSION; });
 
   /** @type {Object.<string, string[]>} data[dateStr] = array of ISO timestamps */
   var data = loadData();
@@ -31,6 +36,7 @@
     todaySteps: document.getElementById("todaySteps"),
     undoBtn: document.getElementById("undoBtn"),
     mascotBubble: document.getElementById("mascotBubble"),
+    mascotImg: document.getElementById("mascotImg"),
     todayTotal: document.getElementById("todayTotal"),
     weekTotal: document.getElementById("weekTotal"),
     monthTotal: document.getElementById("monthTotal"),
@@ -132,8 +138,7 @@
 
     els.undoBtn.style.display = count ? "" : "none";
 
-    var bubble = MASCOT_MSGS[Math.min(count, MASCOT_MSGS.length - 1)];
-    if (els.mascotBubble.textContent !== bubble) els.mascotBubble.textContent = bubble;
+    renderMascot(Math.min(count, MASCOT.length - 1));
 
     els.todaySteps.innerHTML = "";
     STEPS.forEach(function (step, idx) {
@@ -151,6 +156,24 @@
     });
 
     els.todayTotal.textContent = formatDuration(calcDayTotalMs(punches, true));
+  }
+
+  // Só mexe no DOM quando a etapa muda (renderToday roda a cada segundo).
+  function renderMascot(state) {
+    if (state === mascotState) return;
+    var first = mascotState === -1;
+    mascotState = state;
+    var m = MASCOT[state];
+    els.mascotImg.src = m.img + MASCOT_VERSION;
+    els.mascotBubble.textContent = m.msg;
+    if (!first) {
+      // reinicia a animação de "pulo" e do balão
+      [els.mascotImg, els.mascotBubble].forEach(function (el) {
+        el.classList.remove("pop");
+        void el.offsetWidth;
+        el.classList.add("pop");
+      });
+    }
   }
 
   function isSameWeek(key, ref) {
