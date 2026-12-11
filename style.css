@@ -1,4 +1,4 @@
-/* Paleta Rubeus */
+/* Paleta de cores */
 :root {
   --green: #0DA6A6;        /* Primary Green */
   --green-light: #3DD5D6;  /* Light Green */
@@ -414,7 +414,8 @@ tbody tr:last-child td { border-bottom: none; }
   margin-top: -4px;
 }
 
-/* ---------- Formiguinha ---------- */
+/* [MODELO RUBEUS] formiguinha mascote desativada
+ ---------- Formiguinha ---------- 
 .mascot {
   position: fixed;
   right: 24px;
@@ -460,7 +461,7 @@ tbody tr:last-child td { border-bottom: none; }
   to { opacity: 1; transform: none; }
 }
 
-/* Troca de pose: um pulinho */
+ Troca de pose: um pulinho 
 .mascot img.pop {
   animation: mascot-pop 0.5s ease, mascot-bob 3.5s ease-in-out 0.5s infinite;
 }
@@ -480,18 +481,19 @@ tbody tr:last-child td { border-bottom: none; }
   .mascot img, .mascot img.pop, .mascot-bubble, .mascot-bubble.pop { animation: none; }
 }
 
-/* Telas menores: formiga menor e espaço para ela no fim da página */
+ Telas menores: formiga menor e espaço para ela no fim da página 
 @media (max-width: 1100px) {
   .mascot img { height: 200px; }
   .mascot-bubble { display: none; }
   .container { padding-bottom: 200px; }
 }
+*/
 
 @media (max-width: 560px) {
   .topbar { padding: 14px 16px; }
   .clock { font-size: 17px; }
   .steps { grid-template-columns: repeat(2, 1fr); }
   .summary-value { font-size: 20px; }
-  .mascot { right: 10px; }
-  .mascot img { height: 160px; }
+  /* [MODELO RUBEUS] .mascot { right: 10px; } */
+  /* [MODELO RUBEUS] .mascot img { height: 160px; } */
 }

@@ -1,7 +1,9 @@
 (function () {
   "use strict";
 
-  var STORAGE_KEY = "rubeus_ponto_historico_v1";
+  var STORAGE_KEY = "ponto_estagio_historico_v1";
+  // Chave antiga: os dados salvos nela são copiados para a nova na primeira carga.
+  var LEGACY_STORAGE_KEY = "rubeus_ponto_historico_v1";
 
   // Sequência fixa de batidas do dia (índice no array de registros do dia).
   var STEPS = [
@@ -11,6 +13,7 @@
     { label: "Fim da jornada", button: "Encerrar jornada", status: "Jornada encerrada", csv: "Fim jornada" },
   ];
 
+  /* [MODELO RUBEUS] formiguinha mascote desativada
   // Fala e pose da formiguinha conforme quantas batidas já foram feitas hoje.
   var MASCOT = [
     { msg: "Oi! Bora bater o ponto?", img: "img/formiga-oi.png" },
@@ -24,6 +27,7 @@
 
   // Pré-carrega as poses para a troca ser instantânea.
   MASCOT.forEach(function (m) { new Image().src = m.img + MASCOT_VERSION; });
+  */
 
   /** @type {Object.<string, string[]>} data[dateStr] = array of ISO timestamps */
   var data = loadData();
@@ -35,8 +39,8 @@
     punchBtn: document.getElementById("punchBtn"),
     todaySteps: document.getElementById("todaySteps"),
     undoBtn: document.getElementById("undoBtn"),
-    mascotBubble: document.getElementById("mascotBubble"),
-    mascotImg: document.getElementById("mascotImg"),
+    // [MODELO RUBEUS] mascotBubble: document.getElementById("mascotBubble"),
+    // [MODELO RUBEUS] mascotImg: document.getElementById("mascotImg"),
     todayTotal: document.getElementById("todayTotal"),
     weekTotal: document.getElementById("weekTotal"),
     monthTotal: document.getElementById("monthTotal"),
@@ -50,6 +54,10 @@
   function loadData() {
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        raw = localStorage.getItem(LEGACY_STORAGE_KEY);
+        if (raw) localStorage.setItem(STORAGE_KEY, raw);
+      }
       return raw ? JSON.parse(raw) : {};
     } catch (e) {
       console.error("Falha ao ler histórico salvo:", e);
@@ -138,7 +146,7 @@
 
     els.undoBtn.style.display = count ? "" : "none";
 
-    renderMascot(Math.min(count, MASCOT.length - 1));
+    // [MODELO RUBEUS] renderMascot(Math.min(count, MASCOT.length - 1));
 
     els.todaySteps.innerHTML = "";
     STEPS.forEach(function (step, idx) {
@@ -158,6 +166,7 @@
     els.todayTotal.textContent = formatDuration(calcDayTotalMs(punches, true));
   }
 
+  /* [MODELO RUBEUS] formiguinha mascote desativada
   // Só mexe no DOM quando a etapa muda (renderToday roda a cada segundo).
   function renderMascot(state) {
     if (state === mascotState) return;
@@ -175,6 +184,7 @@
       });
     }
   }
+  */
 
   function isSameWeek(key, ref) {
     var d = keyToDate(key);
@@ -305,7 +315,7 @@
     var url = URL.createObjectURL(blob);
     var a = document.createElement("a");
     a.href = url;
-    a.download = "ponto-rubeus.csv";
+    a.download = "ponto-estagio.csv";
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

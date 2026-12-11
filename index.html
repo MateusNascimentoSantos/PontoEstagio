@@ -3,12 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- [MODELO RUBEUS] desativado até confirmar uso da marca
 <title>Rubeus | Ponto Estágio</title>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
+<link rel="icon" type="image/png" href="favicon.png?v=4">
+<link rel="apple-touch-icon" href="favicon.png?v=4">
+-->
+<title>Ponto Estágio</title>
+<link rel="icon" type="image/svg+xml" href="favicon-ponto.svg?v=5">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
+      <!-- [MODELO RUBEUS] logo e nome da empresa desativados
       <svg class="logo" viewBox="0 0 512 512" aria-hidden="true">
         <path fill="#0DA6A6" d="M256 24 L470 148 V364 L256 488 L42 364 V148 Z"/>
         <path fill="#FFFFFF" d="M256 88 L410 176 V336 L256 424 L102 336 V176 Z"/>
@@ -18,6 +26,16 @@
       <div class="brand-text">
         <strong>RUBEUS</strong>
         <span>Ponto de Estágio</span>
+      </div>
+      -->
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="28" fill="#FFFFFF"/>
+        <circle cx="32" cy="32" r="22" fill="none" stroke="#0DA6A6" stroke-width="5"/>
+        <path d="M32 18 V32 L41 38" fill="none" stroke="#FF0031" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="brand-text">
+        <strong>PONTO</strong>
+        <span>Registro de Estágio</span>
       </div>
     </div>
     <div class="clock" id="liveClock">--:--:--</div>
@@ -80,11 +98,13 @@
     <p class="footnote">Os dados ficam salvos apenas neste navegador (localStorage), neste computador.</p>
   </main>
 
+  <!-- [MODELO RUBEUS] formiguinha mascote desativada
   <div class="mascot" aria-hidden="true">
     <div class="mascot-bubble" id="mascotBubble">Oi! Bora bater o ponto?</div>
     <img src="img/formiga-oi.png?v=4" alt="" id="mascotImg">
   </div>
+  -->
 
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

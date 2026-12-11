@@ -38,5 +38,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`Rubeus Ponto rodando em http://localhost:${PORT}`);
+  console.log(`Ponto Estágio rodando em http://localhost:${PORT}`);
 });
