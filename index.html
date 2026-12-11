@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rubeus | Ponto Estágio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 512 512" aria-hidden="true">
+        <path fill="#14A3A0" d="M256 24 L470 148 V364 L256 488 L42 364 V148 Z"/>
+        <path fill="#FFFFFF" d="M256 88 L410 176 V336 L256 424 L102 336 V176 Z"/>
+        <path fill="#FF1E3D" d="M186 176 h140 l46 78 h-72 l-22 -38 h-24 l-22 38 h-72 z"/>
+        <path fill="#FF1E3D" d="M186 336 h140 l46 -78 h-72 l-22 38 h-24 l-22 -38 h-72 z"/>
+      </svg>
+      <div class="brand-text">
+        <strong>RUBEUS</strong>
+        <span>Ponto de Estágio</span>
+      </div>
+    </div>
+    <div class="clock" id="liveClock">--:--:--</div>
+  </header>
+
+  <main class="container">
+    <section class="card punch-card">
+      <div class="punch-date" id="todayLabel">—</div>
+      <div class="status-row">
+        <span class="status-badge" id="statusBadge">Carregando…</span>
+      </div>
+      <button class="punch-btn" id="punchBtn">Bater Ponto</button>
+      <div class="steps" id="todaySteps"></div>
+      <button class="ghost-btn undo-btn" id="undoBtn">Desfazer último registro</button>
+      <div class="today-total">Total de hoje: <strong id="todayTotal">00:00</strong></div>
+    </section>
+
+    <section class="card summary-card">
+      <div class="summary-item">
+        <span class="summary-label">Esta semana</span>
+        <span class="summary-value" id="weekTotal">00:00</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">Este mês</span>
+        <span class="summary-value" id="monthTotal">00:00</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">Total geral</span>
+        <span class="summary-value" id="allTotal">00:00</span>
+      </div>
+    </section>
+
+    <section class="card history-card">
+      <div class="history-header">
+        <h2>Histórico</h2>
+        <div class="history-actions">
+          <button class="ghost-btn" id="exportBtn">Exportar CSV</button>
+          <button class="ghost-btn danger" id="clearBtn">Limpar tudo</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="historyTable">
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Início</th>
+              <th>Saída almoço</th>
+              <th>Retorno almoço</th>
+              <th>Fim</th>
+              <th>Total</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+      <p class="empty-msg" id="emptyMsg">Nenhum registro ainda. Clique em "Iniciar jornada" para começar.</p>
+    </section>
+
+    <p class="footnote">Os dados ficam salvos apenas neste navegador (localStorage), neste computador.</p>
+  </main>
+
+<script src="app.js"></script>
+</body>
+</html>
