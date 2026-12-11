@@ -11,6 +11,15 @@
     { label: "Fim da jornada", button: "Encerrar jornada", status: "Jornada encerrada", csv: "Fim jornada" },
   ];
 
+  // Fala da formiguinha conforme quantas batidas já foram feitas hoje.
+  var MASCOT_MSGS = [
+    "Oi! Bora bater o ponto?",
+    "Bom trabalho! Foco total 💪",
+    "Bom almoço! Descansa um pouco 🍽️",
+    "De volta! Vamos que vamos 🚀",
+    "Jornada encerrada. Até amanhã! 👋",
+  ];
+
   /** @type {Object.<string, string[]>} data[dateStr] = array of ISO timestamps */
   var data = loadData();
 
@@ -21,6 +30,7 @@
     punchBtn: document.getElementById("punchBtn"),
     todaySteps: document.getElementById("todaySteps"),
     undoBtn: document.getElementById("undoBtn"),
+    mascotBubble: document.getElementById("mascotBubble"),
     todayTotal: document.getElementById("todayTotal"),
     weekTotal: document.getElementById("weekTotal"),
     monthTotal: document.getElementById("monthTotal"),
@@ -121,6 +131,9 @@
     els.punchBtn.className = "punch-btn" + (working ? " out-mode" : "");
 
     els.undoBtn.style.display = count ? "" : "none";
+
+    var bubble = MASCOT_MSGS[Math.min(count, MASCOT_MSGS.length - 1)];
+    if (els.mascotBubble.textContent !== bubble) els.mascotBubble.textContent = bubble;
 
     els.todaySteps.innerHTML = "";
     STEPS.forEach(function (step, idx) {
